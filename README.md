@@ -18,20 +18,22 @@ The repository documents practical implementations, technical experiments, and r
 
 ## Implemented Projects
 
-Projects currently available in the repository:
+Projects currently available in the repository, with their corresponding phase in the research roadmap:
 
-- `self_injection` — Basic self-injection research.
-- `remote_injection` — Windows x64 process injection experiments.
-- `custom_process_dll` — Custom process and DLL initialization.
-- `dll_injection` — Classic Windows DLL injection research.
-- `primitives` — Windows memory allocation, protection, and execution primitives.
-- `pe-parser-lght` — Lightweight PE parser and import/export inspection.
-- `rdi_srdi` — Reflective DLL loading research.
-- `shellcode_asm` — Linux x86_64 position-independent assembly and shellcode lab.
+- `self_injection` — Basic self-injection research. *(Phase 0.5)*
+- `remote_injection` — Windows x64 process injection experiments. *(Phase 0.5)*
+- `custom_process_dll` — Custom process and DLL initialization. *(Phase 0.5)*
+- `dll_injection` — Classic Windows DLL injection research. *(Phase 0.5)*
+- `primitives` — Windows memory allocation, protection, and execution primitives. *(Phase 0.5)*
+- `pe-parser-lght` — Lightweight PE parser and import/export inspection. *(Phase 0.5)*
+- `rdi_srdi` — Reflective DLL loading research. *(Phase 3 — Process Injection & Execution)*
+- `shellcode_asm` — Linux x86_64 position-independent assembly and shellcode lab. *(Phase 0.5 / Phase 4.4)*
 
 ## Research Roadmap
 
-Additional research topics are maintained separately from implemented projects. Their presence in the roadmap does not imply an existing implementation.
+The full dependency-ordered roadmap is maintained in [`ROD.md`](./ROD.md).
+
+Techniques are listed there in prerequisite order (Phases 0 through 7, plus Phase 0.5 for already-implemented primitives). Their presence in the roadmap does **not** imply an existing implementation. This file only tracks what is actually implemented — when a technique from the roadmap is completed, it is moved here and marked with its phase.
 
 ## Environment
 

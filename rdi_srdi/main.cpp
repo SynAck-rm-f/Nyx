@@ -1,20 +1,17 @@
 #include <windows.h>
 
-#define DLLEXPORT   __declspec( dllexport )
+#define DLLEXPORT __declspec(dllexport)
 
-DLLEXPORT BOOL DllMain( HMODULE hModule, DWORD  ul_reason_for_call, LPVOID lpReserved);
+DLLEXPORT BOOL DllMain(HMODULE hModule, DWORD ul_reason_for_call, LPVOID lpReserved);
 
-BOOL APIENTRY DllMain( HMODULE hModule, DWORD  ul_reason_for_call, LPVOID lpReserved) {
+BOOL APIENTRY
+DllMain(HMODULE hModule, DWORD ul_reason_for_call, LPVOID lpReserved) {
     switch (ul_reason_for_call) {
-        case DLL_PROCESS_ATTACH:
-            MessageBox(NULL, "DLL PROCESS ATTACH", "55555", 0);
-
-            break;
+        case DLL_PROCESS_ATTACH: MessageBox(NULL, "DLL PROCESS ATTACH", "55555", 0); break;
         case DLL_THREAD_ATTACH:
         case DLL_THREAD_DETACH:
         case DLL_PROCESS_DETACH:
-        default:
-            break;
+        default: break;
     }
     return TRUE;
 }
@@ -24,5 +21,3 @@ BOOL APIENTRY DllMain( HMODULE hModule, DWORD  ul_reason_for_call, LPVOID lpRese
 //  LPVOID dll_bytes = HeapAlloc(GetProcessHeap(), HEAP_ZERO_MEMORY, dll_size);
 //  DWORD out_size = 0;
 //  ReadFile(dll, dll_bytes, dll_size, &out_size, NULL);
-
- 

@@ -1,10 +1,9 @@
-
-
-#include <windows.h>
 #include <inttypes.h>
 #include <stdio.h>
+#include <windows.h>
 
-int main(int argc, char *argv[]) {
+int
+main(int argc, char* argv[]) {
 
     PIMAGE_DOS_HEADER dos_header = {};
     HANDLE hFile, hFileMap;
@@ -17,12 +16,14 @@ int main(int argc, char *argv[]) {
 
     hFile = CreateFileA(argv[1], GENERIC_READ, FILE_SHARE_READ, NULL, OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL, NULL);
 
-    if (hFile == INVALID_HANDLE_VALUE)
+    if (hFile == INVALID_HANDLE_VALUE) {
         return -1;
+    }
 
     hFileMap = CreateFileMapping(hFile, 0, PAGE_READONLY, 0, 0, NULL);
-    if (hFileMap == INVALID_HANDLE_VALUE)
+    if (hFileMap == INVALID_HANDLE_VALUE) {
         return -1;
+    }
 
     fileData = MapViewOfFile(hFileMap, FILE_MAP_READ, 0, 0, 0);
 
@@ -104,6 +105,7 @@ int main(int argc, char *argv[]) {
         DWORD SectionVirtualAddress;
         QWORD SectionRawAddress;
     } data_directory;
+
     data_directory export_directory = {0};
     data_directory import_directory = {0};
 
@@ -130,29 +132,29 @@ int main(int argc, char *argv[]) {
         section_header = (PIMAGE_SECTION_HEADER)section_header_address + i;
 
         if (section_header->VirtualAddress <= import_directory.VirtualAddress && section_header->VirtualAddress > 0) {
-            import_directory.RawOffset =
-                section_header->PointerToRawData + (import_directory.VirtualAddress - section_header->VirtualAddress);
+            import_directory.RawOffset = section_header->PointerToRawData
+                                         + (import_directory.VirtualAddress - section_header->VirtualAddress);
             import_directory.SectionVirtualAddress = section_header->VirtualAddress;
             import_directory.SectionRawAddress = (QWORD)fileData + section_header->PointerToRawData;
         }
 
         if (section_header->VirtualAddress <= export_directory.VirtualAddress && section_header->VirtualAddress > 0) {
-            export_directory.RawOffset =
-                section_header->PointerToRawData + (export_directory.VirtualAddress - section_header->VirtualAddress);
+            export_directory.RawOffset = section_header->PointerToRawData
+                                         + (export_directory.VirtualAddress - section_header->VirtualAddress);
             export_directory.SectionVirtualAddress = section_header->VirtualAddress;
             export_directory.SectionRawAddress = (QWORD)fileData + section_header->PointerToRawData;
         }
     }
 
-    PIMAGE_IMPORT_DESCRIPTOR import_descriptor =
-        (PIMAGE_IMPORT_DESCRIPTOR)((QWORD)fileData + import_directory.RawOffset);
+    PIMAGE_IMPORT_DESCRIPTOR import_descriptor = (PIMAGE_IMPORT_DESCRIPTOR)((QWORD)fileData
+                                                                            + import_directory.RawOffset);
     printf("\tImport Table\n");
 
     for (; import_descriptor->Name != 0; import_descriptor++) {
-        char *dllname = (char *)((QWORD)import_directory.SectionRawAddress +
-                                 (import_descriptor->Name - import_directory.SectionVirtualAddress));
-        QWORD iat_RawAddress = (QWORD)import_directory.SectionRawAddress +
-                               (import_descriptor->FirstThunk - import_directory.SectionVirtualAddress);
+        char* dllname = (char*)((QWORD)import_directory.SectionRawAddress
+                                + (import_descriptor->Name - import_directory.SectionVirtualAddress));
+        QWORD iat_RawAddress = (QWORD)import_directory.SectionRawAddress
+                               + (import_descriptor->FirstThunk - import_directory.SectionVirtualAddress);
         printf("\t\tDLL name: %s\t\t\n", dllname);
 
         PIMAGE_THUNK_DATA64 thunk = (PIMAGE_THUNK_DATA64)(iat_RawAddress);
@@ -162,8 +164,8 @@ int main(int argc, char *argv[]) {
                 printf("\t\t\t\tOrdinal: %08llx\n", thunk->u1.AddressOfData & ~IMAGE_ORDINAL_FLAG64);
             } else {
                 // Note: +2 pour sauter le WORD Hint (IMAGE_IMPORT_BY_NAME.Hint)
-                char *func_name = (char *)((QWORD)import_directory.SectionRawAddress +
-                                           (thunk->u1.AddressOfData - import_directory.SectionVirtualAddress) + 2);
+                char* func_name = (char*)((QWORD)import_directory.SectionRawAddress
+                                          + (thunk->u1.AddressOfData - import_directory.SectionVirtualAddress) + 2);
                 printf("\t\t\t\t%s\t\t\n", func_name);
             }
         }
@@ -175,15 +177,16 @@ int main(int argc, char *argv[]) {
         return 0;
     }
 
-    PIMAGE_EXPORT_DIRECTORY image_export_directory =
-        (PIMAGE_EXPORT_DIRECTORY)((QWORD)fileData + export_directory.RawOffset);
+    PIMAGE_EXPORT_DIRECTORY image_export_directory = (PIMAGE_EXPORT_DIRECTORY)((QWORD)fileData
+                                                                               + export_directory.RawOffset);
 
-    PDWORD AddressOfNames = (PDWORD)(export_directory.SectionRawAddress +
-                                     (image_export_directory->AddressOfNames - export_directory.SectionVirtualAddress));
+    PDWORD AddressOfNames = (PDWORD)(export_directory.SectionRawAddress
+                                     + (image_export_directory->AddressOfNames
+                                        - export_directory.SectionVirtualAddress));
 
     for (DWORD i = 0; i < image_export_directory->NumberOfNames; i++) {
-        printf("\t\t\t\t%s\n", (char *)(export_directory.SectionRawAddress + (AddressOfNames[0]) -
-                                        export_directory.SectionVirtualAddress));
+        printf("\t\t\t\t%s\n", (char*)(export_directory.SectionRawAddress + (AddressOfNames[0])
+                                       - export_directory.SectionVirtualAddress));
     }
 
     return 0;
