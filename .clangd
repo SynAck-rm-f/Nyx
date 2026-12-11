@@ -1,6 +1,5 @@
 CompileFlags:
-  Compiler: /usr/bin/x86_64-w64-mingw32-gcc   # --query-driver yessssssss
-  Add:
+  Compiler: /usr/bin/x86_64-w64-mingw32-gcc
     - -target
     - x86_64-w64-windows-gnu
     - -D_WIN32
