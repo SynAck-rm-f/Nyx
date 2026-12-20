@@ -1,5 +1,6 @@
 CompileFlags:
   Compiler: /usr/bin/x86_64-w64-mingw32-gcc
+  Add:
     - -target
     - x86_64-w64-windows-gnu
     - -D_WIN32
@@ -10,4 +11,3 @@ Diagnostics:
   Suppress:
     - unused-includes
     - int-conversion
-    - format

@@ -18,22 +18,23 @@ The repository documents practical implementations, technical experiments, and r
 
 ## Implemented Projects
 
-Projects currently available in the repository, with their corresponding phase in the research roadmap:
+Projects currently available in the repository:
 
-- `self_injection` — Basic self-injection research. *(Phase 0.5)*
-- `remote_injection` — Windows x64 process injection experiments. *(Phase 0.5)*
-- `custom_process_dll` — Custom process and DLL initialization. *(Phase 0.5)*
-- `dll_injection` — Classic Windows DLL injection research. *(Phase 0.5)*
-- `primitives` — Windows memory allocation, protection, and execution primitives. *(Phase 0.5)*
-- `pe-parser-lght` — Lightweight PE parser and import/export inspection. *(Phase 0.5)*
-- `rdi_srdi` — Reflective DLL loading research. *(Phase 3 — Process Injection & Execution)*
-- `shellcode_asm` — Linux x86_64 position-independent assembly and shellcode lab. *(Phase 0.5 / Phase 4.4)*
+- `self_injection` — Basic self-injection research. See the [project README](./self_injection/README.md).
+- `remote_injection` — Windows x64 process injection experiments. See the [project README](./remote_injection/README.md).
+- `custom_process_dll` — Custom process and DLL initialization. See the [project README](./custom_process_dll/README.md).
+- `dll_injection` — Classic Windows DLL injection research. See the [project README](./dll_injection/README.md).
+- `hijacking_dll` — DLL search-order hijacking and export-forwarding lab. See the [project README](./hijacking_dll/README.md).
+- `primitives` — Windows memory allocation, protection, and execution primitives. See the [project README](./primitives/README.md).
+- `pe-parser-lght` — Lightweight PE parser and import/export inspection. See the [project README](./pe-parser-lght/README.md).
+- `rdi_srdi` — Reflective DLL loading research. See the [project README](./rdi_srdi/README.md).
+- `shellcode_asm` — Linux x86_64 position-independent assembly and shellcode lab. See the [project README](./shellcode_asm/README.md).
 
 ## Research Roadmap
 
 The full dependency-ordered roadmap is maintained in [`ROD.md`](./ROD.md).
 
-Techniques are listed there in prerequisite order (Phases 0 through 7, plus Phase 0.5 for already-implemented primitives). Their presence in the roadmap does **not** imply an existing implementation. This file only tracks what is actually implemented — when a technique from the roadmap is completed, it is moved here and marked with its phase.
+The roadmap lists techniques in prerequisite order. Its presence does **not** imply an existing implementation; this file only tracks projects that are currently present in the repository.
 
 ## Environment
 
